@@ -1,0 +1,13 @@
+name: Avviso Frontline Secure
+on:
+  schedule:
+    - cron: "2 15 * * *"   # ogni giorno alle 15:02 UTC
+  workflow_dispatch:
+jobs:
+  avvisa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 frontline_bot.py
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
