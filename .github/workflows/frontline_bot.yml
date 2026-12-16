@@ -1,7 +1,10 @@
 name: Avviso Frontline Secure
 on:
   schedule:
-    - cron: "2 15 * * *"   # ogni giorno alle 15:02 UTC
+    # Due orari: uno vale d'inverno (19:07 italiane), l'altro d'estate.
+    # Lo script lancia il messaggio solo se in Italia sono le 19.
+    - cron: "7 17 * * *"
+    - cron: "7 18 * * *"
   workflow_dispatch:
 jobs:
   avvisa:
